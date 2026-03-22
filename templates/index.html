@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Resume Screener · AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f1117;
+      --surface:  #1a1d27;
+      --surface2: #21253a;
+      --border:   #2e3347;
+      --border2:  #3a3f5c;
+      --text:     #e8eaf6;
+      --text2:    #8b90b0;
+      --accent:   #6c63ff;
+      --accent2:  #4f46e5;
+      --green:    #22c55e;
+      --amber:    #f59e0b;
+      --red:      #ef4444;
+      --blue:     #3b82f6;
+      --purple:   #a78bfa;
+      --r:        14px;
+      --rs:       8px;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 2rem 1rem 5rem;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(108,99,255,.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59,130,246,.07), transparent);
+    }
+
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.5rem 0 .4rem;
+    }
+    .logo {
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), var(--blue));
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-family: 'Sora', sans-serif;
+      font-weight: 700; font-size: 1rem; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 0 24px rgba(108,99,255,.4);
+    }
+    .header-text h1 {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.55rem; font-weight: 700;
+      background: linear-gradient(90deg, #fff 40%, var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .header-text p { color: var(--text2); font-size: .8rem; margin-top: .22rem; }
+    .badge {
+      margin-left: auto;
+      background: rgba(108,99,255,.15);
+      border: 1px solid rgba(108,99,255,.3);
+      color: var(--purple);
+      font-size: .7rem; font-weight: 700;
+      padding: .28rem .7rem; border-radius: 99px; letter-spacing: .05em;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 2rem;
+      box-shadow: 0 4px 32px rgba(0,0,0,.35);
+    }
+
+    /* ── Upload Zone ── */
+    .zone-label {
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--text2); margin-bottom: .55rem;
+    }
+    .upload-zone {
+      position: relative;
+      border: 2px dashed var(--border2);
+      border-radius: var(--rs);
+      background: var(--surface2);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+      margin-bottom: 1.4rem;
+    }
+    .upload-zone:hover { border-color: var(--accent); background: rgba(108,99,255,.06); }
+    .upload-zone.filled { border-style: solid; border-color: var(--green); background: rgba(34,197,94,.05); }
+    .upload-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .upload-inner {
+      display: flex; flex-direction: column; align-items: center;
+      gap: .55rem; padding: 2rem 1rem; pointer-events: none;
+    }
+    .upload-icon {
+      width: 44px; height: 44px;
+      background: rgba(108,99,255,.12); border-radius: 10px;
+      display: grid; place-items: center; color: var(--accent);
+      transition: background .2s, color .2s;
+    }
+    .upload-zone.filled .upload-icon { background: rgba(34,197,94,.12); color: var(--green); }
+    #file-label { font-size: .88rem; color: var(--text2); text-align: center; }
+    #file-label u { color: var(--accent); cursor: pointer; }
+    .upload-zone.filled #file-label { color: var(--green); font-weight: 500; }
+    .upload-hint { font-size: .73rem; color: var(--text2); opacity: .55; }
+
+    /* ── Textarea ── */
+    .field-lbl {
+      font-size: .72rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em;
+      color: var(--text2); margin-bottom: .55rem;
+    }
+    textarea {
+      width: 100%;
+      font-family: 'Inter', sans-serif;
+      font-size: .875rem; color: var(--text);
+      background: var(--surface2);
+      border: 1.5px solid var(--border);
+      border-radius: var(--rs);
+      padding: .9rem 1rem;
+      resize: vertical; line-height: 1.65;
+      transition: border-color .2s, box-shadow .2s;
+      margin-bottom: 1.4rem;
+    }
+    textarea:focus {
+      outline: none; border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(108,99,255,.14);
+    }
+    textarea::placeholder { color: var(--text2); opacity: .45; }
+
+    /* ── Button ── */
+    .submit-btn {
+      width: 100%; padding: .9rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #fff; border: none; border-radius: var(--rs);
+      font-family: 'Inter', sans-serif;
+      font-size: .93rem; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: .55rem;
+      transition: opacity .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(108,99,255,.35);
+    }
+    .submit-btn:hover:not(:disabled) {
+      opacity: .88; transform: translateY(-1px);
+      box-shadow: 0 6px 28px rgba(108,99,255,.5);
+    }
+    .submit-btn:disabled { opacity: .45; cursor: not-allowed; }
+    .spinner {
+      width: 17px; height: 17px;
+      border: 2.5px solid rgba(255,255,255,.3); border-top-color: #fff;
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Error ── */
+    .err {
+      display: flex; align-items: center; gap: .6rem;
+      background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.25);
+      color: #fca5a5; border-radius: var(--rs);
+      padding: .72rem 1rem; font-size: .85rem; margin-top: .9rem;
+    }
+
+    /* ── Results header ── */
+    .res-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.6rem; padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .res-header h2 {
+      font-family: 'Sora', sans-serif; font-size: 1.15rem; font-weight: 600;
+    }
+    #verdict {
+      font-size: .78rem; font-weight: 700;
+      padding: .3rem .8rem; border-radius: 99px;
+    }
+
+    /* ── Score cards ── */
+    .scores {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .sc {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--rs); padding: 1.1rem 1rem 1rem;
+      position: relative; overflow: hidden;
+    }
+    .sc::after {
+      content: ''; position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+    }
+    .sc.ats::after   { background: var(--blue); }
+    .sc.llm::after   { background: var(--purple); }
+    .sc.fin::after   { background: linear-gradient(90deg, var(--accent), var(--blue)); }
+    .sc.fin {
+      background: linear-gradient(135deg,rgba(108,99,255,.1),rgba(59,130,246,.05));
+      border-color: rgba(108,99,255,.28);
+    }
+    .sc-lbl {
+      font-size: .68rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .09em;
+      color: var(--text2); margin-bottom: .4rem;
+    }
+    .sc-val {
+      font-family: 'Sora', sans-serif;
+      font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: .75rem;
+    }
+    .sc.ats .sc-val  { color: var(--blue); }
+    .sc.llm .sc-val  { color: var(--purple); }
+    .sc.fin .sc-val  { color: #fff; }
+    .bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+    .bar-f {
+      height: 100%; width: 0%; border-radius: 99px;
+      transition: width .9s cubic-bezier(.4,0,.2,1);
+    }
+    .sc.ats .bar-f  { background: var(--blue); }
+    .sc.llm .bar-f  { background: var(--purple); }
+    .sc.fin .bar-f  { background: linear-gradient(90deg,var(--accent),var(--blue)); }
+
+    .divider { height: 1px; background: var(--border); margin: 1.3rem 0; }
+
+    /* ── SW ── */
+    .sw { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.1rem; }
+    .sw-box {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--rs); padding: 1.1rem 1.1rem;
+    }
+    .sw-box.s { border-top: 3px solid var(--green); }
+    .sw-box.w { border-top: 3px solid var(--amber); }
+    .sw-ttl {
+      font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .09em;
+      display: flex; align-items: center; gap: .45rem;
+      margin-bottom: .8rem;
+    }
+    .sw-box.s .sw-ttl { color: var(--green); }
+    .sw-box.w .sw-ttl { color: var(--amber); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+    .sw-box.s .dot { background: var(--green); }
+    .sw-box.w .dot { background: var(--amber); }
+    .sw-box ul { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .sw-box li {
+      font-size: .845rem; line-height: 1.5; color: var(--text);
+      padding-left: 1rem; position: relative;
+    }
+    .sw-box li::before { content: '›'; position: absolute; left: 0; color: var(--text2); }
+
+    /* ── Reasoning ── */
+    .reasoning {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--rs); padding: 1.1rem 1.2rem; margin-bottom: 1.4rem;
+    }
+    .r-ttl {
+      font-size: .7rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .09em;
+      color: var(--accent); margin-bottom: .55rem;
+    }
+    .reasoning p { font-size: .875rem; line-height: 1.7; color: var(--text2); }
+
+    /* ── Reset ── */
+    .reset-btn {
+      background: transparent; border: 1px solid var(--border2);
+      color: var(--text2); font-family: 'Inter', sans-serif;
+      font-size: .84rem; font-weight: 500;
+      padding: .58rem 1.1rem; border-radius: var(--rs);
+      cursor: pointer; display: flex; align-items: center; gap: .45rem;
+      transition: border-color .2s, color .2s, background .2s;
+    }
+    .reset-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(108,99,255,.06); }
+
+    @media(max-width:540px){
+      .card{padding:1.3rem;}
+      .scores{grid-template-columns:1fr 1fr;}
+      .sc.fin{grid-column:1/-1;}
+      .sw{grid-template-columns:1fr;}
+      .badge{display:none;}
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">AI</div>
+    <div class="header-text">
+      <h1>Resume Screener</h1>
+      <p>Powered by Gemini · Keyword ATS + Semantic Analysis</p>
+    </div>
+    <div class="badge">BETA</div>
+  </header>
+
+  <!-- Form -->
+  <div class="card" id="form-card">
+    <form id="screen-form" enctype="multipart/form-data">
+
+      <div class="zone-label">Resume PDF</div>
+      <div class="upload-zone" id="upload-zone">
+        <input type="file" id="resume" name="resume" accept=".pdf" required />
+        <div class="upload-inner">
+          <div class="upload-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <span id="file-label">Drop your PDF here or <u>click to browse</u></span>
+          <span class="upload-hint">PDF only · Max 5 MB</span>
+        </div>
+      </div>
+
+      <div class="field-lbl">Job Description</div>
+      <textarea id="job_description" name="job_description"
+        placeholder="Paste the full job description — requirements, responsibilities, required skills…"
+        rows="8" required></textarea>
+
+      <button type="submit" class="submit-btn" id="submit-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span class="btn-text">Analyse Resume</span>
+        <span class="spinner" hidden></span>
+      </button>
+
+    </form>
+    <div class="err" id="err-banner" hidden>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+        <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+      <span id="err-msg"></span>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="card" id="results" hidden>
+    <div class="res-header">
+      <h2>Analysis Results</h2>
+      <span id="verdict"></span>
+    </div>
+
+    <div class="scores">
+      <div class="sc ats">
+        <div class="sc-lbl">ATS Score</div>
+        <div class="sc-val" id="ats-score">—</div>
+        <div class="bar"><div class="bar-f" id="ats-bar"></div></div>
+      </div>
+      <div class="sc llm">
+        <div class="sc-lbl">AI Score</div>
+        <div class="sc-val" id="llm-score">—</div>
+        <div class="bar"><div class="bar-f" id="llm-bar"></div></div>
+      </div>
+      <div class="sc fin">
+        <div class="sc-lbl">Final Score</div>
+        <div class="sc-val" id="final-score">—</div>
+        <div class="bar"><div class="bar-f" id="final-bar"></div></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="sw">
+      <div class="sw-box s">
+        <div class="sw-ttl"><div class="dot"></div>Strengths</div>
+        <ul id="strengths-list"></ul>
+      </div>
+      <div class="sw-box w">
+        <div class="sw-ttl"><div class="dot"></div>Weaknesses</div>
+        <ul id="weaknesses-list"></ul>
+      </div>
+    </div>
+
+    <div class="reasoning">
+      <div class="r-ttl">AI Reasoning</div>
+      <p id="reasoning-text"></p>
+    </div>
+
+    <button class="reset-btn" id="reset-btn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      Screen another resume
+    </button>
+  </div>
+
+</div>
+<script>
+(() => {
+  const form       = document.getElementById("screen-form");
+  const submitBtn  = document.getElementById("submit-btn");
+  const btnText    = submitBtn.querySelector(".btn-text");
+  const spinner    = submitBtn.querySelector(".spinner");
+  const errBanner  = document.getElementById("err-banner");
+  const errMsg     = document.getElementById("err-msg");
+  const results    = document.getElementById("results");
+  const formCard   = document.getElementById("form-card");
+  const resetBtn   = document.getElementById("reset-btn");
+  const fileInput  = document.getElementById("resume");
+  const fileLabel  = document.getElementById("file-label");
+  const uploadZone = document.getElementById("upload-zone");
+
+  fileInput.addEventListener("change", () => {
+    if (fileInput.files[0]) {
+      fileLabel.textContent = "✓  " + fileInput.files[0].name;
+      uploadZone.classList.add("filled");
+    } else {
+      fileLabel.innerHTML = 'Drop your PDF here or <u>click to browse</u>';
+      uploadZone.classList.remove("filled");
+    }
+  });
+
+  const showErr = msg => { errMsg.textContent = msg; errBanner.hidden = false; };
+  const hideErr = ()  => { errBanner.hidden = true; };
+  const setLoad = on  => { submitBtn.disabled = on; btnText.hidden = on; spinner.hidden = !on; };
+
+  const animBar = (id, val) => {
+    const el = document.getElementById(id);
+    el.style.width = "0%";
+    requestAnimationFrame(() => setTimeout(() => el.style.width = val + "%", 60));
+  };
+
+  const verdictFor = score => {
+    if (score >= 80) return ["Strong Match 🎯", "rgba(34,197,94,.15)",  "#22c55e", "rgba(34,197,94,.3)"];
+    if (score >= 60) return ["Good Fit ✓",      "rgba(59,130,246,.13)", "#60a5fa", "rgba(59,130,246,.3)"];
+    if (score >= 40) return ["Partial Match",   "rgba(245,158,11,.13)", "#fbbf24", "rgba(245,158,11,.3)"];
+    return                  ["Low Match ✗",     "rgba(239,68,68,.13)",  "#f87171", "rgba(239,68,68,.3)"];
+  };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); hideErr(); setLoad(true);
+    try {
+      const res  = await fetch("/analyze", { method: "POST", body: new FormData(form) });
+      const data = await res.json();
+      if (!res.ok) { showErr(data.error || "Server error."); return; }
+
+      const { ats_score: ats, llm_score: llm, final_score: fin } = data;
+      document.getElementById("ats-score").textContent   = ats + "%";
+      document.getElementById("llm-score").textContent   = llm + "%";
+      document.getElementById("final-score").textContent = fin + "%";
+      animBar("ats-bar", ats); animBar("llm-bar", llm); animBar("final-bar", fin);
+
+      const [label, bg, color, border] = verdictFor(fin);
+      const v = document.getElementById("verdict");
+      v.textContent = label;
+      v.style.cssText = `background:${bg};color:${color};border:1px solid ${border};font-size:.78rem;font-weight:700;padding:.3rem .8rem;border-radius:99px;`;
+
+      ["strengths","weaknesses"].forEach(k => {
+        const ul = document.getElementById(k + "-list");
+        ul.innerHTML = "";
+        (data[k] || []).forEach(t => { const li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+      });
+      document.getElementById("reasoning-text").textContent = data.reasoning;
+
+      formCard.hidden = true; results.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } catch {
+      showErr("Network error — make sure Flask is running on http://127.0.0.1:5000");
+    } finally { setLoad(false); }
+  });
+
+  resetBtn.addEventListener("click", () => {
+    form.reset();
+    fileLabel.innerHTML = 'Drop your PDF here or <u>click to browse</u>';
+    uploadZone.classList.remove("filled");
+    hideErr();
+    results.hidden = true; formCard.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>

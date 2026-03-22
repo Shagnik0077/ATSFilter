@@ -1,0 +1,378 @@
+/* ─────────────────────────────────────────────────────────
+   Resume Screener — style.css
+   Aesthetic: editorial monochrome with warm paper tones
+   ───────────────────────────────────────────────────────── */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+/* ── Tokens ───────────────────────────────────────────── */
+:root {
+  --bg:       #f5f2ec;       /* warm parchment */
+  --surface:  #fdfaf5;
+  --border:   #ddd8cc;
+  --ink:      #1a1714;
+  --ink2:     #6b6358;
+  --accent:   #2a2522;       /* near-black accent */
+  --green:    #2d6a4f;
+  --amber:    #b5600b;
+  --red:      #9b2335;
+
+  --ats-color:   #3b6ba8;
+  --llm-color:   #6b3ba8;
+  --final-color: #2d6a4f;
+
+  --radius:   10px;
+  --shadow:   0 2px 16px rgba(0,0,0,.07);
+  --transition: .35s cubic-bezier(.4,0,.2,1);
+}
+
+/* ── Reset & Base ─────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 400;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+  /* subtle dot grid */
+  background-image: radial-gradient(circle, #ccc9c0 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* ── Layout ───────────────────────────────────────────── */
+.page-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+header {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1.6rem 0 .4rem;
+}
+
+.logo-mark {
+  width: 52px;
+  height: 52px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.3rem;
+  letter-spacing: .04em;
+  flex-shrink: 0;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.tagline {
+  color: var(--ink2);
+  font-size: .85rem;
+  font-weight: 300;
+  margin-top: .25rem;
+}
+
+/* ── Card ─────────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 2.2rem;
+  box-shadow: var(--shadow);
+}
+
+/* ── Form Fields ──────────────────────────────────────── */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin-bottom: 1.4rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: .9rem;
+  letter-spacing: .02em;
+}
+
+label .sub {
+  font-weight: 400;
+  color: var(--ink2);
+  font-size: .8rem;
+}
+
+/* File Drop Zone */
+.file-drop {
+  position: relative;
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+.file-drop:hover {
+  border-color: var(--accent);
+  background: #f0ece3;
+}
+.file-drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+.drop-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: 1.8rem 1rem;
+  color: var(--ink2);
+  font-size: .88rem;
+  pointer-events: none;
+}
+.drop-ui u { color: var(--ink); }
+
+/* Textarea */
+textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: .9rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  resize: vertical;
+  transition: border-color var(--transition);
+  line-height: 1.55;
+}
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fafaf7;
+}
+textarea::placeholder { color: var(--ink2); }
+
+/* Submit Button */
+button[type="submit"] {
+  width: 100%;
+  padding: .9rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  transition: opacity var(--transition), transform var(--transition);
+}
+button[type="submit"]:hover:not(:disabled) { opacity: .88; transform: translateY(-1px); }
+button[type="submit"]:disabled { opacity: .55; cursor: not-allowed; }
+
+/* Spinner */
+.spinner {
+  width: 18px; height: 18px;
+  border: 2.5px solid rgba(255,255,255,.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error Banner */
+.error-banner {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  color: var(--red);
+  border-radius: 7px;
+  padding: .7rem 1rem;
+  font-size: .88rem;
+  margin-top: 1rem;
+}
+
+/* ── Results ──────────────────────────────────────────── */
+.section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin-bottom: 1.6rem;
+  padding-bottom: .7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Score Chips */
+.scores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.score-chip {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 1rem 1.1rem 1.1rem;
+}
+.final-chip {
+  background: #f0f7f2;
+  border-color: #b2d8c0;
+}
+
+.chip-label {
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--ink2);
+  margin-bottom: .35rem;
+}
+
+.chip-value {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  line-height: 1;
+  margin-bottom: .7rem;
+  color: var(--ink);
+}
+
+/* Score bars */
+.score-bar {
+  height: 5px;
+  background: var(--border);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.score-fill {
+  height: 100%;
+  border-radius: 99px;
+  width: 0%;
+  transition: width .8s cubic-bezier(.4,0,.2,1);
+}
+.ats-fill   { background: var(--ats-color); }
+.llm-fill   { background: var(--llm-color); }
+.final-fill { background: var(--green); }
+
+/* Strengths / Weaknesses grid */
+.sw-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+}
+
+.sw-box {
+  border-radius: 9px;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--border);
+}
+.strengths-box { background: #f0f7f2; border-color: #b2d8c0; }
+.weaknesses-box { background: #fff8f0; border-color: #f5d4a8; }
+
+.sw-box h3 {
+  font-size: .82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.strengths-box h3 { color: var(--green); }
+.weaknesses-box h3 { color: var(--amber); }
+
+.sw-icon { font-size: .95rem; }
+
+.sw-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.sw-box li {
+  font-size: .875rem;
+  line-height: 1.45;
+  padding-left: .95rem;
+  position: relative;
+  color: var(--ink);
+}
+.sw-box li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--ink2);
+  font-size: .75rem;
+  top: .08em;
+}
+
+/* Reasoning */
+.reasoning-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.6rem;
+}
+.reasoning-box h3 {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--ink2);
+  margin-bottom: .55rem;
+}
+.reasoning-box p {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--ink);
+  font-style: italic;
+}
+
+/* Reset button */
+.reset-btn {
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--ink2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: .88rem;
+  font-weight: 500;
+  padding: .6rem 1.2rem;
+  border-radius: 7px;
+  cursor: pointer;
+  width: auto;
+  transition: border-color var(--transition), color var(--transition);
+}
+.reset-btn:hover { border-color: var(--accent); color: var(--ink); }
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 540px) {
+  .card { padding: 1.4rem 1.2rem; }
+  .scores { grid-template-columns: 1fr 1fr; }
+  .final-chip { grid-column: 1 / -1; }
+  .sw-grid { grid-template-columns: 1fr; }
+}
